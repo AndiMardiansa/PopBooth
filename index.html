@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>PopBooth — Say cheese! Strip foto lucu, tanpa drama</title>
+<meta name="description" content="PopBooth — photobooth online gratis di browser. Foto 4 gaya, pilih frame lucu, pasang filter film, download strip PNG. Tanpa daftar, tanpa watermark.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='8' y='28' width='84' height='56' rx='14' fill='%23FF5C8A' stroke='%2326221C' stroke-width='6'/%3E%3Ccircle cx='50' cy='56' r='16' fill='%23FFF6E5' stroke='%2326221C' stroke-width='6'/%3E%3Ccircle cx='50' cy='56' r='7' fill='%2326221C'/%3E%3Crect x='36' y='16' width='28' height='14' rx='6' fill='%23FFD93D' stroke='%2326221C' stroke-width='5'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="#top"><span class="logo-cam" aria-hidden="true">◉</span> Pop<span>Booth</span></a>
+    <nav class="nav-links">
+      <a href="#top">Beranda</a>
+      <a href="#booth">Booth</a>
+      <a href="#template">Template</a>
+      <a href="#cara">Cara Pakai</a>
+    </nav>
+    <a class="btn btn-pink btn-sm" href="#booth">Mulai Foto 📷</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-in">
+      <div class="hero-copy">
+        <span class="pill pill-yellow">📷 100% gratis, langsung di browser!</span>
+        <h1>Say cheese!<br><span class="hl-pink">Strip foto lucu,</span><br>tanpa drama.</h1>
+        <p class="lede">Buka kamera, pilih template yang paling gemas, tempel filter film retro, lalu download strip fotomu dalam hitungan detik.<br><em class="hand">Tanpa antre 10 menit di mal!</em></p>
+        <div class="hero-cta">
+          <a class="btn btn-pink btn-lg" href="#booth">Masuk Booth →</a>
+          <a class="btn btn-white btn-lg" href="#template">Lihat Template ♡</a>
+        </div>
+        <ul class="check-pills">
+          <li>✓ Tanpa Download</li>
+          <li>✓ Tanpa Daftar</li>
+          <li>✓ Tanpa Watermark</li>
+        </ul>
+      </div>
+      <div class="hero-strips" aria-hidden="true">
+        <div class="mini-strip ms-teal"><span class="ms-tag">LIFE 4 CUTS</span><i></i><i></i><i></i><i></i><span class="ms-cap">best day!</span></div>
+        <div class="mini-strip ms-pink"><span class="ms-tag">POPBOOTH ★ ORIGINAL</span><i></i><i></i><i></i><i></i><span class="ms-cap">keep smiling everyday ★</span></div>
+        <div class="mini-strip ms-yellow"><span class="ms-tag">PHOTOISM</span><i></i><i></i><i></i><i></i><span class="ms-cap">2026.11.01</span></div>
+        <span class="float-badge fb-1">★ 100% Free</span>
+        <span class="float-badge fb-2">Cute Stickers!</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOTH -->
+  <section class="section" id="booth">
+    <div class="wrap">
+      <h2 class="sec-title">📸 Booth</h2>
+      <p class="sec-sub">Pilih jumlah pose dulu, nyalakan kamera, atur gaya, lalu jepret. Semua foto diproses di browser kamu — tidak ada yang di-upload ke server.</p>
+      <div id="secureWarn" class="warn" hidden>⚠️ Kamera butuh koneksi aman (HTTPS) atau localhost. Kalau halaman ini dibuka lewat HTTP biasa, pakai tombol Upload Foto saja.</div>
+
+      <div class="pose-box">
+        <h3>🙋 Mau berapa pose?</h3>
+        <p class="hint">Pilih dulu jumlah foto — slot, layout strip, dan template ikut menyesuaikan. Bisa diganti kapan saja, tanpa reload halaman.</p>
+        <div id="posePicker" class="pose-picker"></div>
+      </div>
+
+      <div class="booth-grid">
+        <div class="cam-card">
+          <div class="cam-stage">
+            <video id="video" autoplay playsinline muted></video>
+            <div id="camEmpty" class="cam-empty">
+              <div class="cam-empty-ico">📷</div>
+              <p>Kamera belum nyala</p>
+              <span>Klik “Nyalakan Kamera” atau upload foto dari galeri</span>
+            </div>
+            <div id="countdown" class="countdown" hidden>3</div>
+            <div id="flash" class="flash"></div>
+            <span id="recDot" class="rec-dot" hidden>● LIVE</span>
+          </div>
+          <div class="cam-controls">
+            <button id="btnCam" class="btn btn-pink">Nyalakan Kamera</button>
+            <button id="btnFlip" class="btn btn-white" disabled>Balik Kamera</button>
+            <label class="cd-label">Countdown
+              <select id="cdSelect">
+                <option value="3" selected>3 detik</option>
+                <option value="5">5 detik</option>
+                <option value="10">10 detik</option>
+              </select>
+            </label>
+          </div>
+          <div class="cam-actions">
+            <button id="btnShoot" class="btn btn-yellow btn-lg" disabled>Mulai Jepret!</button>
+            <button id="btnUpload" class="btn btn-white btn-lg">Upload Foto</button>
+            <input type="file" id="fileInput" accept="image/*" multiple hidden>
+          </div>
+          <p id="camMsg" class="cam-msg" role="status"></p>
+          <div id="camFallback" class="fallback" hidden>
+            <p><strong>Kamera tidak bisa diakses.</strong> Tenang — kamu tetap bisa bikin strip dari foto galeri:</p>
+            <button id="btnUpload2" class="btn btn-pink">Pilih Foto dari Galeri</button>
+          </div>
+        </div>
+
+        <div class="side-col">
+          <div class="slots-box">
+            <h3>Foto kamu <span id="slotCount" class="slot-count">0/4</span></h3>
+            <p class="hint">Klik satu slot untuk memilihnya, lalu “Jepret Ulang Slot” untuk foto ulang slot itu saja.</p>
+            <div id="slots" class="slots"></div>
+            <div class="slot-actions">
+              <button id="btnRetake" class="btn btn-white" disabled>Jepret Ulang Slot</button>
+              <button id="btnClearSlot" class="btn btn-white" disabled>Hapus Slot</button>
+            </div>
+          </div>
+
+          <div class="filters-box">
+            <h3>Filter Film</h3>
+            <div id="filters" class="filters"></div>
+            <p class="hint">Filter tampil langsung di preview kamera dan ikut ke hasil download.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEMPLATE -->
+  <section class="section section-alt" id="template">
+    <div class="wrap">
+      <h2 class="sec-title">🎀 Pilih Template Frame</h2>
+      <p class="sec-sub">28 frame orisinal gaya Pinterest — Korea, pastel, Y2K, retro, viral, sampai yang lucu-lucu. Yang tampil menyesuaikan jumlah pose yang kamu pilih. Klik untuk memakai.</p>
+      <div class="tpl-bar">
+        <div id="catTabs" class="cat-tabs" role="tablist"></div>
+        <button id="btnRandom" class="btn btn-yellow">🎲 Acak Template</button>
+      </div>
+      <div id="tplGrid" class="tpl-grid"></div>
+    </div>
+  </section>
+
+  <!-- HASIL -->
+  <section class="section" id="hasil">
+    <div class="wrap">
+      <h2 class="sec-title">✨ Hasil Strip Kamu</h2>
+      <p class="sec-sub">Geser stikernya, tulis caption, lalu download PNG resolusi tinggi.</p>
+      <div class="result-grid">
+        <div class="strip-wrap">
+          <div id="stripPreview" class="strip-preview"></div>
+          <p class="hint center">Seret stiker untuk memindah • Klik stiker untuk memilih • Klik 2x untuk menghapus</p>
+        </div>
+        <div class="custom-col">
+          <div class="custom-box">
+            <h3>Stiker</h3>
+            <div id="stickerTray" class="sticker-tray"></div>
+            <p class="hint">Klik stiker untuk menempelkannya ke strip.</p>
+            <button id="btnDelSticker" class="btn btn-white" disabled>Hapus Stiker Terpilih</button>
+          </div>
+          <div class="custom-box">
+            <h3>Caption &amp; Tanggal</h3>
+            <label class="field">Caption (tulisan tangan)
+              <input id="captionInput" type="text" maxlength="40" placeholder="best day ♡" value="best day ♡">
+            </label>
+            <label class="check"><input id="dateToggle" type="checkbox" checked> Tampilkan tanggal otomatis</label>
+            <label class="field">Nama di strip
+              <input id="brandInput" type="text" maxlength="24" placeholder="PopBooth" value="PopBooth">
+            </label>
+          </div>
+          <div class="custom-box download-box">
+            <h3>Download</h3>
+            <p class="hint">Strip disimpan sebagai PNG resolusi tinggi (strip 4: 600×1800, grid: 1200×1800, duo: 1200×900, strip 6: 600×2600, filmstrip: 1800×600).</p>
+            <button id="btnDownload" class="btn btn-pink btn-lg btn-block">⬇ Download Strip (PNG)</button>
+            <button id="btnAgain" class="btn btn-white btn-block">Foto Ulang dari Awal</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CARA -->
+  <section class="section section-alt" id="cara">
+    <div class="wrap">
+      <h2 class="sec-title">Cara Pakai</h2>
+      <div class="steps">
+        <div class="step"><span class="step-no">1</span><h3>Pilih Pose &amp; Nyalakan Kamera</h3><p>Pilih mau berapa pose (2, 3, 4, atau 6), lalu izinkan akses kamera di browser, atau upload foto dari galeri kalau kamera tidak tersedia.</p></div>
+        <div class="step"><span class="step-no">2</span><h3>Jepret &amp; Pilih Gaya</h3><p>Foto sejumlah pose tadi dengan countdown, lalu pilih filter film dan template frame favoritmu.</p></div>
+        <div class="step"><span class="step-no">3</span><h3>Download Strip</h3><p>Tempel stiker, tulis caption, download PNG — siap di-print atau di-share ke IG Story.</p></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p><strong>PopBooth</strong> — photobooth gratis di browser. Foto kamu tidak pernah di-upload ke server mana pun. Dibuat dengan ♥</p>
+    <p class="foot-small">Butuh HTTPS + izin browser agar kamera bisa dibuka. Bila kamera ditolak, gunakan Upload Foto.</p>
+  </div>
+</footer>
+
+<script src="js/templates.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
